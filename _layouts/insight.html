@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  {% assign seo_title = page.meta_title | default: page.title %}
+  {% assign seo_description = page.meta_description | default: page.description %}
+  {% if page.canonical_url %}{% assign canonical = page.canonical_url %}{% else %}{% assign canonical = page.url | absolute_url %}{% endif %}
+  {% assign social_image = page.og_image | default: page.cover_image %}
+  <title>{{ seo_title | escape }} | WebcraftBoys Insights</title>
+  <meta name="description" content="{{ seo_description | strip_html | strip_newlines | escape }}">
+  <meta name="author" content="{{ page.author | default: 'WebcraftBoys' | escape }}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ canonical | escape }}"><link rel="icon" href="/assets/logo/favicon.png" type="image/png"><meta name="theme-color" content="#f7f8fa">
+  <meta property="og:type" content="article"><meta property="og:title" content="{{ seo_title | escape }}"><meta property="og:description" content="{{ seo_description | strip_html | strip_newlines | escape }}"><meta property="og:url" content="{{ canonical | escape }}"><meta property="og:site_name" content="WebcraftBoys">
+  {% if social_image %}<meta property="og:image" content="{{ social_image | absolute_url }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ seo_title | escape }}"><meta name="twitter:description" content="{{ seo_description | strip_html | strip_newlines | escape }}">{% if social_image %}<meta name="twitter:image" content="{{ social_image | absolute_url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/pages.css"><link rel="stylesheet" href="/css/articles.css"><link rel="stylesheet" href="/css/refresh.css"><link rel="stylesheet" href="/css/insights.css">
+  <script type="application/ld+json">{
+    "@context":"https://schema.org","@type":"BlogPosting",
+    "headline":{{ page.title | jsonify }},"description":{{ seo_description | strip_html | strip_newlines | jsonify }},
+    "datePublished":{{ page.date | date_to_xmlschema | jsonify }},"dateModified":{{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+    "author":{"@type":"Organization","name":{{ page.author | default: 'WebcraftBoys' | jsonify }},"url":{{ site.url | append: '/' | jsonify }}},
+    "publisher":{"@type":"Organization","name":"WebcraftBoys","url":{{ site.url | append: '/' | jsonify }}},
+    "articleSection":{{ page.category | jsonify }},"keywords":{{ page.tags | join: ', ' | jsonify }},"wordCount":{{ page.content | number_of_words }},
+    "mainEntityOfPage":{"@type":"WebPage","@id":{{ canonical | jsonify }}}{% if social_image %},"image":{"@type":"ImageObject","url":{{ social_image | absolute_url | jsonify }}}{% endif %}
+  }</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ site.url | append: '/' | jsonify }}},{"@type":"ListItem","position":2,"name":"Insights","item":{{ site.url | append: '/insights/' | jsonify }}},{"@type":"ListItem","position":3,"name":{{ page.title | jsonify }},"item":{{ canonical | jsonify }}}]}</script>
+
+<link rel="stylesheet" href="/css/visual-overhaul.css">
+</head>
+<body class="insight-article-page">
+  <a class="skip-link" href="#main-content">Skip to content</a><div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  <header class="site-header"><div class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" width="35" height="35" alt=""><span>Web<span>craft</span></span></a>
+    <div class="nav-links" id="navLinks"><a href="/">Home</a><a href="/pages/services/services.html">Services</a><a href="/pages/work/work.html">Work</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/insights/">Insights</a><a href="/pages/about/about.html">About</a><a href="/pages/contact/contact.html">Contact</a><a class="nav-cta" href="/pages/contact/contact.html">Start a project <b>↗</b></a></div>
+    <button class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </nav></div></header>
+  <main id="main-content" class="article-page container">
+    <nav aria-label="Breadcrumb" class="article-breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">{{ page.title | escape }}</span></nav>
+    <div class="article-layout">
+      <article class="article-main" itemscope itemtype="https://schema.org/BlogPosting">
+        <header class="article-header">
+          <div class="article-meta"><a href="/insights/" class="article-category-link">{{ page.category | escape }}</a><time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time><span>By {{ page.author | default: 'WebcraftBoys' | escape }}</span></div>
+          <h1 itemprop="headline">{{ page.title | escape }}</h1><p class="lead" itemprop="description">{{ page.description | escape }}</p>
+          <div class="article-byline-extra"><span>{{ content | number_of_words | divided_by: 220 | plus: 1 }} min read</span><span class="byline-dot"></span><span>Practical insight from WebcraftBoys</span></div>
+          {% if page.cover_image %}<figure class="insight-cover"><img src="{{ page.cover_image | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" loading="eager" fetchpriority="high" decoding="async" itemprop="image"></figure>{% endif %}
+        </header>
+        <div class="article-content" id="articleContent" itemprop="articleBody">{{ content }}</div>
+        <div class="article-share-row"><span>Found this useful?</span><div><button type="button" id="shareArticle">Share article ↗</button><button type="button" id="copyArticleLink">Copy link</button></div><span class="share-feedback" id="shareFeedback" role="status" aria-live="polite"></span></div>
+        <section class="related-section" aria-labelledby="relatedHeading"><div class="related-heading"><span class="section-kicker">KEEP EXPLORING</span><h2 id="relatedHeading">Related insights</h2></div><div class="related-grid">
+          {% assign related_count = 0 %}
+          {% assign related_articles = site.insights | where: "published", true | where: "category", page.category | sort: "date" | reverse %}
+          {% assign related_legacy_articles = site.pages | where: "published", true | where: "category", page.category | where_exp: "article", "article.path contains 'pages/articles/'" | sort: "path" %}
+          {% for related in related_articles %}
+            {% if related.url != page.url and related_count < 3 %}
+              <a class="related-card" href="{{ related.url | relative_url }}"><span>{{ related.category | escape }}</span><h3>{{ related.title | escape }}</h3><p>{{ related.description | escape }}</p><b>Read article ↗</b></a>
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          {% for related in related_legacy_articles %}
+            {% if related.url != page.url and related_count < 3 %}
+              <a class="related-card" href="{{ related.url | relative_url }}"><span>{{ related.category | escape }}</span><h3>{{ related.title | escape }}</h3><p>{{ related.description | escape }}</p><b>Read article ↗</b></a>
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          {% if related_count == 0 %}<a class="related-card related-card-fallback" href="/insights/"><span>THE JOURNAL</span><h3>Explore all insights</h3><p>Browse the latest practical thinking across development, SEO, design and technology.</p><b>Browse Insights ↗</b></a>{% endif %}
+        </div></section>
+      </article>
+      <aside class="article-sidebar" aria-label="Article navigation and information">
+        <div class="article-sidebar-box article-toc-box" id="articleTocBox"><span>IN THIS ARTICLE</span><h2>On this page</h2><nav id="articleToc" aria-label="On this page"><p>Sections will appear here.</p></nav></div>
+        <div class="article-sidebar-box article-sidebar-cta"><span>EXPLORE MORE</span><h2>More practical insights.</h2><p>Explore articles, tutorials and resources for building a stronger online presence.</p><a href="/insights/">Browse Insights ↗</a></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© <span id="year"></span> WebcraftBoys</span><span>Useful things for the web.</span></div></div></footer>
+  <script src="/js/main.js"></script><script src="/js/insights.js" defer></script>
+</body></html>

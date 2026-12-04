@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Pages CMS setup guide | WebcraftBoys</title>
+  <link rel="icon" href="/assets/logo/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/refresh.css">
+  <style>
+    body{background:#f5f3ee;color:#171a19;padding:28px 18px}
+    .guide{width:min(100%,900px);margin:34px auto;padding:clamp(24px,5vw,54px);background:#fff;border:1px solid #deddd7;border-radius:24px;box-shadow:0 18px 60px rgba(25,30,26,.05)}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:inherit;text-decoration:none;margin-bottom:34px}.brand img{width:36px;height:36px;object-fit:contain}
+    .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#747b75;font-weight:700}
+    h1{font-family:Manrope,system-ui,sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.04em;margin:12px 0 14px}
+    h2{font-family:Manrope,system-ui,sans-serif;font-size:22px;margin:34px 0 10px;letter-spacing:-.02em}
+    p,li{line-height:1.8;color:#555e58}li{padding-left:4px;margin:6px 0}a{color:#245a49}code{background:#f1f1ed;padding:2px 6px;border-radius:5px;font-size:.92em}
+    .lead{font-size:16px;max-width:720px}.callout{margin:20px 0;padding:17px 19px;border-left:3px solid #171a19;background:#f5f3ee;line-height:1.75;color:#4f5751}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.actions a{display:inline-flex;align-items:center;min-height:46px;padding:0 19px;border-radius:999px;text-decoration:none;font-weight:750}.primary{background:#171a19;color:#fff}.secondary{border:1px solid #d8d7d1;color:#171a19}
+    .checklist{padding-left:23px}.footer{margin-top:38px;padding-top:20px;border-top:1px solid #e7e6e0}
+  </style>
+</head>
+<body>
+  <main class="guide">
+    <a class="brand" href="/"><img src="/assets/logo/logo.webp" alt=""><span>WebcraftBoys</span></a>
+    <p class="eyebrow">Publishing documentation</p>
+    <h1>Pages CMS setup &amp; publishing guide</h1>
+    <p class="lead">This guide connects the hosted Pages CMS editor to the existing WebcraftBoys repository. The website remains on GitHub Pages and continues using Jekyll; Pages CMS edits the Markdown and image files already used by the site. The Insights index, topic pages and RSS feed also include the existing published article pages.</p>
+    <div class="actions">
+      <a class="primary" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Open Pages CMS ↗</a>
+      <a class="secondary" href="/admin/">Back to publishing workspace</a>
+    </div>
+
+    <h2>1. Connect the repository</h2>
+    <ol class="checklist">
+      <li>Open Pages CMS and sign in with the GitHub account that has write access to <code>WebcraftBoys/webcraftboys.github.io</code>.</li>
+      <li>When prompted, install or authorize the Pages CMS GitHub App. Select this repository if GitHub offers repository-specific access.</li>
+      <li>In Pages CMS, open <code>WebcraftBoys/webcraftboys.github.io</code> and choose the <code>main</code> branch.</li>
+      <li>Pages CMS reads the <code>.pages.yml</code> file at the repository root. Open the <strong>Insights articles</strong> collection in the sidebar.</li>
+    </ol>
+    <div class="callout"><strong>Access safety:</strong> Pages CMS uses GitHub authorization. Do not paste a GitHub password, personal access token, or secret into <code>.pages.yml</code>, this website, or any public file.</div>
+
+    <h2>2. Create an article</h2>
+    <ol class="checklist">
+      <li>Open <strong>Insights articles</strong> and choose <strong>Create article</strong>.</li>
+      <li>Enter an article title and a short URL slug. Use lowercase words separated by hyphens, for example <code>website-performance-guide</code>.</li>
+      <li>Write a useful summary, choose the publication date and one of the existing primary categories, then add relevant tags.</li>
+      <li>Upload a cover image through the Cover image field. Uploads are stored in <code>uploads/insights/</code> and referenced by the article using a site-relative URL.</li>
+      <li>Add meaningful alternative text for the cover image, then write the article in the rich-text content editor.</li>
+    </ol>
+
+    <h2>3. Complete the SEO fields</h2>
+    <ul class="checklist">
+      <li><strong>SEO meta title:</strong> use a clear title, ideally no more than 60–65 characters.</li>
+      <li><strong>SEO meta description:</strong> write a concise, accurate summary that explains the article's value.</li>
+      <li><strong>Canonical URL override:</strong> normally leave this blank. The article's own URL is used automatically.</li>
+      <li><strong>Social sharing image override:</strong> optional. Leave blank to reuse the cover image.</li>
+      <li><strong>Feature on Insights homepage:</strong> enable only when you want the article highlighted.</li>
+    </ul>
+
+    <h2>4. Save a draft or publish</h2>
+    <ol class="checklist">
+      <li>Leave <strong>Publish this article</strong> disabled while the article is being prepared, then save it. The file is stored in the repository as an unpublished Jekyll collection document and is not generated as a public article page.</li>
+      <li>Review the title, slug, category, image, summary, links, article body and SEO fields.</li>
+      <li>When ready, enable <strong>Publish this article</strong> and save again. Jekyll will generate the article page, and the site's Insights listings and sitemap will include it.</li>
+      <li>Pages CMS commits each save to the selected branch. GitHub Pages then rebuilds the website; allow the deployment to finish before checking the live article.</li>
+    </ol>
+    <div class="callout"><strong>Important distinction:</strong> Pages CMS keeps unsaved edits in the browser. Saving a file commits it to GitHub. The article's publish switch controls whether Jekyll generates its public page; it is not a scheduled publishing system.</div>
+
+    <h2>5. Existing website structure</h2>
+    <ul class="checklist">
+      <li>New CMS article source files: <code>_insights/</code></li>
+      <li>Existing static articles: <code>pages/articles/</code> (their front matter controls whether they appear in Insights)</li>
+      <li>Article layout and metadata: <code>_layouts/insight.html</code></li>
+      <li>Uploaded article images: <code>uploads/insights/</code></li>
+      <li>CMS field and collection configuration: <code>.pages.yml</code></li>
+      <li>Public sitemap: <code>https://webcraftboys.github.io/sitemap.xml</code></li>
+    </ul>
+
+    <h2>6. If the collection does not appear</h2>
+    <ol class="checklist">
+      <li>Confirm the selected repository is <code>WebcraftBoys/webcraftboys.github.io</code> and the branch is <code>main</code>.</li>
+      <li>Confirm <code>.pages.yml</code> exists at the repository root on that branch.</li>
+      <li>In Pages CMS, open its Configuration view and check for validation warnings or errors. Do not delete or regenerate the configuration as a first troubleshooting step.</li>
+      <li>Confirm the GitHub App has access to this repository and that the signed-in GitHub account has the required repository access.</li>
+    </ol>
+
+    <div class="footer"><a href="/admin/">← Return to publishing workspace</a></div>
+  </main>
+</body>
+</html>

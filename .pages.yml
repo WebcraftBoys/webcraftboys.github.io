@@ -1,0 +1,118 @@
+media:
+  - name: insight_images
+    label: Insight images
+    icon: Image01
+    input: uploads/insights
+    output: /uploads/insights
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+
+content:
+  - name: insights
+    label: Insights articles
+    type: collection
+    path: _insights
+    filename: "{fields.slug}.md"
+    subfolders: false
+    exclude: [README.md]
+    create:
+      label: Create article
+    view:
+      fields: [title, category, date, published, featured]
+      primary: title
+      sort: [date, title]
+      search: [title, description, category, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+        options:
+          maxlength: 120
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        description: Lowercase words separated by hyphens. This becomes the permanent article URL.
+        pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      - name: description
+        label: Article summary
+        type: text
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: author
+        label: Author
+        type: string
+        default: WebcraftBoys
+      - name: category
+        label: Primary category
+        type: select
+        required: true
+        options:
+          values:
+            - name: Website Development
+              label: Website Development
+            - name: SEO & Organic Growth
+              label: SEO & Organic Growth
+            - name: UI/UX & Web Design
+              label: UI/UX & Web Design
+            - name: Business Technology
+              label: Business Technology
+            - name: Tutorials & Practical Guides
+              label: Tutorials & Practical Guides
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: cover_image
+        label: Cover image
+        type: image
+        options:
+          media: insight_images
+      - name: cover_alt
+        label: Cover image alternative text
+        type: string
+      - name: featured
+        label: Feature on Insights homepage
+        type: boolean
+        default: false
+      - name: published
+        label: Publish this article
+        type: boolean
+        default: false
+        description: Keep disabled for a draft. Enable only when the article is ready to appear publicly.
+      - name: meta_title
+        label: SEO meta title
+        type: string
+        options:
+          maxlength: 65
+      - name: meta_description
+        label: SEO meta description
+        type: text
+      - name: canonical_url
+        label: Canonical URL override
+        type: string
+        description: Leave blank to use this article's own canonical URL.
+      - name: og_image
+        label: Social sharing image override
+        type: image
+        options:
+          media: insight_images
+      - name: body
+        label: Article content
+        type: rich-text
+        required: true
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    allowCustomMessage: true

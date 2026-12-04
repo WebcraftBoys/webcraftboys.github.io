@@ -1,0 +1,139 @@
+---
+permalink: /insights/
+title: Insights
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights on Web Development, SEO &amp; Design | WebcraftBoys</title>
+  <meta name="description" content="Practical insights on website development, SEO, UI/UX, business technology and useful digital workflows from WebcraftBoys.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ site.url }}/insights/">
+  <link rel="alternate" type="application/rss+xml" title="WebcraftBoys Insights RSS" href="{{ site.url }}/insights/feed.xml">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Insights | WebcraftBoys">
+  <meta property="og:description" content="Practical thinking for building better websites and growing online.">
+  <meta property="og:url" content="{{ site.url }}/insights/">
+  <meta property="og:site_name" content="WebcraftBoys">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/refresh.css">
+  <link rel="stylesheet" href="/css/insights.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"CollectionPage",
+    "name":"WebcraftBoys Insights",
+    "url":"{{ site.url }}/insights/",
+    "description":"Practical insights on web development, SEO, design and business technology.",
+    "isPartOf":{"@type":"WebSite","name":"WebcraftBoys","url":"{{ site.url }}/"}
+  }
+  </script>
+
+<link rel="stylesheet" href="/css/visual-overhaul.css">
+</head>
+<body class="insights-home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" width="35" height="35" alt=""><span>Web<span>craft</span></span></a>
+    <div class="nav-links" id="navLinks"><a href="/">Home</a><a href="/pages/services/services.html">Services</a><a href="/pages/work/work.html">Work</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/insights/">Insights</a><a href="/pages/about/about.html">About</a><a href="/pages/contact/contact.html">Contact</a><a class="nav-cta" href="/pages/contact/contact.html">Start a project <b>↗</b></a></div>
+    <button class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  </nav></div></header>
+
+  {% comment %}CMS articles are stored in _insights. Existing editorial pages are regular Jekyll pages with publishing metadata in front matter.{% endcomment %}
+  {% assign published_collection_articles = site.insights | where: "published", true | sort: "date" | reverse %}
+  {% assign legacy_article_pages = site.pages | where: "published", true | where_exp: "article", "article.path contains 'pages/articles/'" | sort: "path" %}
+  {% assign featured_articles = published_collection_articles | where: "featured", true %}
+  {% assign featured_article = featured_articles | first %}
+  {% unless featured_article %}
+    {% assign legacy_featured_articles = legacy_article_pages | where: "featured", true %}
+    {% assign featured_article = legacy_featured_articles | first %}
+  {% endunless %}
+  {% unless featured_article %}{% assign featured_article = published_collection_articles | first %}{% endunless %}
+  {% unless featured_article %}{% assign featured_article = legacy_article_pages | first %}{% endunless %}
+  {% assign archive_count = published_collection_articles.size | plus: legacy_article_pages.size %}
+  {% if featured_article %}{% assign archive_count = archive_count | minus: 1 %}{% endif %}
+
+  <main id="main-content">
+    <section class="insights-hero container">
+      <div class="insights-hero-copy">
+        <span class="insights-eyebrow"><span></span> THE WEBCRAFT JOURNAL</span>
+        <h1>Ideas for a better<br><em>working web.</em></h1>
+        <p>Clear thinking, practical guides and useful perspectives on building websites, improving discoverability and making digital work better.</p>
+        <div class="insights-hero-links"><a class="insights-primary-link" href="#latest">Explore the latest <span>↓</span></a><a class="insights-secondary-link" href="/learn/">Browse practical guides ↗</a></div>
+      </div>
+      <div class="insights-hero-aside"><span class="aside-index">01 / THE EDITORIAL DESK</span><p>Less noise. More useful detail. Content designed to help you make the next decision with confidence.</p><div class="aside-rule"></div><span>WEB DEVELOPMENT · SEO · DESIGN · TECHNOLOGY</span></div>
+    </section>
+
+    {% if featured_article %}
+    <section class="featured-section container" aria-labelledby="featured-heading">
+      <div class="section-topline"><span>EDITOR'S PICK</span><span>01 — FEATURED</span></div>
+      <a class="featured-story" href="{{ featured_article.url | relative_url }}">
+        <div class="featured-visual">
+          {% if featured_article.cover_image %}<img src="{{ featured_article.cover_image | relative_url }}" alt="{{ featured_article.cover_alt | default: featured_article.title | escape }}" loading="eager">{% else %}<div class="insight-art insight-art-featured" aria-hidden="true"><span>W.</span><i>WEBCRAFT / INSIGHTS</i></div>{% endif %}
+          <span class="featured-visual-label">FEATURED STORY</span>
+        </div>
+        <div class="featured-copy"><div class="story-meta"><span>{{ featured_article.category | escape }}</span>{% if featured_article.date %}<time datetime="{{ featured_article.date | date_to_xmlschema }}">{{ featured_article.date | date: "%B %-d, %Y" }}</time>{% endif %}</div>
+          <h2 id="featured-heading">{{ featured_article.title | escape }}</h2><p>{{ featured_article.description | escape }}</p>
+          <div class="story-bottom"><span>{% if featured_article.read_time %}{{ featured_article.read_time }}{% else %}{{ featured_article.content | number_of_words | divided_by: 220 | plus: 1 }}{% endif %} MIN READ</span><strong>Read the story <b>↗</b></strong></div>
+        </div>
+      </a>
+    </section>
+    {% endif %}
+
+    <section class="insights-archive container" id="latest" aria-labelledby="latest-heading">
+      <div class="archive-heading"><div><span class="section-kicker">THE LATEST THINKING</span><h2 id="latest-heading">Explore the insights.</h2></div><p>Practical knowledge for people building, improving and growing online.</p></div>
+      <nav class="insights-category-links" aria-label="Browse topic pages"><a href="/insights/website-development/">Website Development ↗</a><a href="/insights/seo-organic-growth/">SEO &amp; Organic Growth ↗</a><a href="/insights/ui-ux-web-design/">UI/UX &amp; Web Design ↗</a><a href="/insights/business-technology/">Business Technology ↗</a><a href="/insights/tutorials-practical-guides/">Tutorials &amp; Guides ↗</a></nav>
+      <div class="insights-controls">
+        <div class="category-filters" role="group" aria-label="Filter articles by category">
+          <button class="category-filter is-active" type="button" data-category="all" aria-pressed="true">All topics</button>
+          <button class="category-filter" type="button" data-category="Website Development" aria-pressed="false">Development</button>
+          <button class="category-filter" type="button" data-category="SEO &amp; Organic Growth" aria-pressed="false">SEO &amp; Growth</button>
+          <button class="category-filter" type="button" data-category="UI/UX &amp; Web Design" aria-pressed="false">UI/UX &amp; Design</button>
+          <button class="category-filter" type="button" data-category="Business Technology" aria-pressed="false">Business Tech</button>
+          <button class="category-filter" type="button" data-category="Tutorials &amp; Practical Guides" aria-pressed="false">Tutorials</button>
+        </div>
+        <label class="insights-search"><span class="sr-only">Search insights</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="insightsSearch" type="search" placeholder="Search insights..." autocomplete="off"><kbd>/</kbd></label>
+      </div>
+      <div class="results-line"><span id="resultsCount">{{ archive_count }} {% if archive_count == 1 %}article{% else %}articles{% endif %}</span><span>NEWEST FIRST</span></div>
+      <div class="insights-grid" id="insightsGrid">
+        {% for article in published_collection_articles %}
+          {% unless featured_article and article.url == featured_article.url %}
+          <article class="insight-card" data-title="{{ article.title | downcase | escape }}" data-description="{{ article.description | downcase | escape }}" data-category="{{ article.category | escape }}" data-tags="{{ article.tags | join: ' ' | downcase | escape }}">
+            <a class="insight-card-link" href="{{ article.url | relative_url }}">
+              <div class="insight-card-image">{% if article.cover_image %}<img src="{{ article.cover_image | relative_url }}" alt="{{ article.cover_alt | default: article.title | escape }}" loading="lazy">{% else %}<div class="insight-art" aria-hidden="true"><span>W.</span><i>WEBCRAFT / INSIGHTS</i></div>{% endif %}<span class="card-category">{{ article.category | escape }}</span></div>
+              <div class="insight-card-body"><div class="story-meta">{% if article.date %}<time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%b %-d, %Y" }}</time>{% endif %}<span>{% if article.read_time %}{{ article.read_time }}{% else %}{{ article.content | number_of_words | divided_by: 220 | plus: 1 }}{% endif %} MIN READ</span></div><h3>{{ article.title | escape }}</h3><p>{{ article.description | escape }}</p><div class="card-read-link">Read article <span>↗</span></div></div>
+            </a>
+          </article>
+          {% endunless %}
+        {% endfor %}
+        {% for article in legacy_article_pages %}
+          {% unless featured_article and article.url == featured_article.url %}
+          <article class="insight-card" data-title="{{ article.title | downcase | escape }}" data-description="{{ article.description | downcase | escape }}" data-category="{{ article.category | escape }}" data-tags="{{ article.tags | join: ' ' | downcase | escape }}">
+            <a class="insight-card-link" href="{{ article.url | relative_url }}">
+              <div class="insight-card-image">{% if article.cover_image %}<img src="{{ article.cover_image | relative_url }}" alt="{{ article.cover_alt | default: article.title | escape }}" loading="lazy">{% else %}<div class="insight-art" aria-hidden="true"><span>W.</span><i>WEBCRAFT / INSIGHTS</i></div>{% endif %}<span class="card-category">{{ article.category | escape }}</span></div>
+              <div class="insight-card-body"><div class="story-meta">{% if article.date %}<time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%b %-d, %Y" }}</time>{% endif %}<span>{% if article.read_time %}{{ article.read_time }}{% else %}{{ article.content | number_of_words | divided_by: 220 | plus: 1 }}{% endif %} MIN READ</span></div><h3>{{ article.title | escape }}</h3><p>{{ article.description | escape }}</p><div class="card-read-link">Read article <span>↗</span></div></div>
+            </a>
+          </article>
+          {% endunless %}
+        {% endfor %}
+      </div>
+      <div class="insights-empty" id="insightsEmpty" {% if archive_count > 0 %}hidden{% endif %}>
+        {% if published_collection_articles.size == 0 and legacy_article_pages.size == 0 %}<span class="empty-mark">W.</span><h3>The first stories are on their way.</h3><p>New practical insights will appear here as they are published.</p>{% elsif archive_count == 0 %}<h3>More stories are on the way.</h3><p>The featured story is live. More articles will appear here as they are published.</p>{% else %}<h3>No matching articles</h3><p>Try a different search term or choose another topic.</p>{% endif %}
+      </div>
+      <p class="insights-count-note" id="insightsCountNote" hidden>You've reached the end of the current collection.</p>
+    </section>
+
+    <section class="insights-newsletter container"><div><span class="section-kicker">KEEP BUILDING</span><h2>Useful ideas.<br><em>Better decisions.</em></h2><p>Explore the practical guides and browser-based tools that turn ideas into action.</p></div><div class="newsletter-actions"><a href="/learn/">Explore the field guides ↗</a><a href="/tools/">Open the tools library ↗</a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© <span id="year"></span> WebcraftBoys</span><span>Useful things for the web.</span></div></div></footer>
+  <script src="/js/main.js"></script><script src="/js/insights.js" defer></script>
+</body>
+</html>

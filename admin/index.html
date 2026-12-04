@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Publishing workspace | WebcraftBoys</title>
+  <link rel="icon" href="/assets/logo/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/refresh.css">
+  <style>
+    :root{color-scheme:light}
+    body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f5f3ee;color:#171a19}
+    .admin-shell{width:min(100%,820px);padding:clamp(26px,5vw,58px);border:1px solid #d8d7d1;border-radius:26px;background:#fff;box-shadow:0 18px 60px rgba(25,30,26,.06)}
+    .admin-mark{display:flex;align-items:center;gap:12px;margin-bottom:42px;font-weight:800;font-size:19px;color:inherit;text-decoration:none}
+    .admin-mark img{width:40px;height:40px;object-fit:contain}
+    .eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#747b75;font-weight:700}
+    h1{font-family:Manrope,system-ui,sans-serif;font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.045em;margin:13px 0 18px}
+    .admin-intro{max-width:650px;line-height:1.8;color:#626a64;font-size:16px}
+    .admin-actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 26px}
+    .admin-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:750}
+    .primary{background:#171a19;color:#fff}.secondary{border:1px solid #d8d7d1;color:#171a19;background:#fff}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+    .step{padding:17px;border:1px solid #e5e4df;border-radius:16px;background:#fcfcfa}
+    .step b{display:block;margin-bottom:7px;font-size:14px}.step span{display:block;color:#68706a;font-size:13px;line-height:1.6}
+    .admin-note{padding:18px 20px;border-left:3px solid #171a19;background:#f5f3ee;line-height:1.7;color:#555d57;font-size:14px}
+    .admin-back{display:inline-block;margin-top:28px;color:#454c47}
+    @media(max-width:650px){.steps{grid-template-columns:1fr}.admin-shell{border-radius:20px}}
+  </style>
+</head>
+<body>
+  <main class="admin-shell">
+    <a class="admin-mark" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" alt=""><span>WebcraftBoys</span></a>
+    <p class="eyebrow">Publishing workspace</p>
+    <h1>Manage your content.</h1>
+    <p class="admin-intro">Create, edit and publish Insights articles in Pages CMS. Your articles remain Markdown files in this GitHub repository, and uploaded images are stored with your website. Every save is recorded as a Git commit.</p>
+    <div class="admin-actions">
+      <a class="primary" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Open Pages CMS ↗</a>
+      <a class="secondary" href="/admin/setup.html">View setup &amp; publishing guide</a>
+    </div>
+    <div class="steps" aria-label="Publishing overview">
+      <div class="step"><b>1. Sign in</b><span>Use GitHub and authorize Pages CMS for this repository.</span></div>
+      <div class="step"><b>2. Write</b><span>Open Insights articles, create an article, and add its cover image and SEO details.</span></div>
+      <div class="step"><b>3. Publish</b><span>Save as an unpublished draft, or enable publishing when the article is ready.</span></div>
+    </div>
+    <div class="admin-note"><strong>Important:</strong> This page is the entry point, not the editor or a login system. Pages CMS handles sign-in and repository access. Keep your GitHub password and any access tokens private; never add them to website files.</div>
+    <a class="admin-back" href="/">← Back to website</a>
+  </main>
+</body>
+</html>

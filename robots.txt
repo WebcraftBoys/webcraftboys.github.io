@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pages/dashboard/
+Disallow: /admin/
+Sitemap: https://webcraftboys.github.io/sitemap.xml

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Cost Calculator | Free Webcraft Tool</title>
+<meta name="description" content="Estimate a website project budget using your own page count, hours, hourly rate, complexity, fixed costs and contingency. No preset market prices or currency conversion.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://webcraftboys.github.io/tools/website-cost-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Website Cost Calculator | WebcraftBoys">
+<meta property="og:description" content="Estimate a website project budget using your own page count, hours, hourly rate, complexity, fixed costs and contingency. No preset market prices or currency conversion."><meta property="og:url" content="https://webcraftboys.github.io/tools/website-cost-calculator/">
+<meta property="og:site_name" content="WebcraftBoys">
+<link rel="icon" href="/assets/logo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/tools.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Website Cost Calculator","applicationCategory":"WebApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://webcraftboys.github.io/tools/website-cost-calculator/"}</script>
+<link rel="stylesheet" href="/css/refresh.css">
+
+<link rel="stylesheet" href="/css/visual-overhaul.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+<a class="brand" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" width="35" height="35" alt=""><span>Web<span>craft</span></span></a>
+<div class="nav-links" id="navLinks"><a href="/">Home</a><a href="/pages/services/services.html">Services</a><a href="/pages/work/work.html">Work</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/insights/">Insights</a><a href="/pages/about/about.html">About</a><a href="/pages/contact/contact.html">Contact</a><a class="nav-cta" href="/pages/contact/contact.html">Start a project <b>↗</b></a></div>
+<button class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+</nav></div></header>
+<main id="main-content" class="tool-page container">
+<div class="tool-breadcrumb"><a href="/tools/">Tools</a> / Business tool</div>
+<header class="tool-heading"><span class="section-kicker">Business tool</span><h1>Website Cost Calculator</h1><p>Estimate a website project budget using your own page count, hours, hourly rate, complexity, fixed costs and contingency. No preset market prices or currency conversion.</p></header>
+
+<section class="tool-panel"><h2>Estimate your project budget</h2><p>Enter your own rate and effort assumptions. This avoids pretending that one fixed price fits every market or project.</p><div class="tool-two-col"><div><label for="costPages">Number of pages</label><input id="costPages" type="number" min="1" max="500" value="5"><label for="costHours">Estimated build hours per page</label><input id="costHours" type="number" min="0.5" max="500" step="0.5" value="5"><label for="costRate">Your hourly rate (in selected currency)</label><input id="costRate" type="number" min="0" step="0.01" value="1000"><label for="costFixed">Other fixed project costs</label><input id="costFixed" type="number" min="0" step="0.01" value="0"><label for="costCurrency">Currency label</label><select id="costCurrency"><option value="₹">INR (₹)</option><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option></select></div><div><label for="costComplexity">Complexity / effort multiplier</label><select id="costComplexity"><option value="0.8">Simple / template-led (0.8×)</option><option value="1" selected>Standard custom build (1×)</option><option value="1.5">Advanced / interactive (1.5×)</option><option value="2">Complex integrations (2×)</option></select><label for="costContingency">Contingency (%)</label><input id="costContingency" type="number" min="0" max="100" value="15"><p class="tool-help">Count design, development, content entry, testing and project management hours in your per-page effort estimate. Add hosting, domain, tax or specialist costs under fixed costs if relevant.</p></div></div><div class="tool-actions"><button class="tool-button" id="costCalculate" type="button">Calculate estimate</button><button class="tool-button secondary" id="costReset" type="button">Reset</button></div><div class="tool-result" id="costResult" aria-live="polite"><strong>—</strong><p>Enter your assumptions to see an estimate.</p></div></section>
+
+<p class="tool-help">This tool runs in your browser. Your inputs are processed locally and are not sent to WebcraftBoys.</p>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© <span id="year"></span> WebcraftBoys</span><span>Useful things for the web.</span></div></div></footer>
+<script src="/js/main.js"></script><script src="/js/tools.js"></script>
+</body></html>

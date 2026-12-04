@@ -1,0 +1,25 @@
+title: WebcraftBoys
+url: https://webcraftboys.github.io
+baseurl: ''
+markdown: kramdown
+permalink: pretty
+collections:
+  insights:
+    output: true
+    permalink: /insights/:name/
+    sort_by: date
+defaults:
+- scope:
+    path: ''
+    type: insights
+  values:
+    layout: insight
+
+timezone: Asia/Kolkata
+
+exclude:
+  - README.txt
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

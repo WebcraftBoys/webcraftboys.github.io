@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>WebcraftBoys Insights</title><description>Practical insights on website development, SEO, design and business technology.</description>
+<link>{{ site.url }}/insights/</link><atom:link href="{{ site.url }}/insights/feed.xml" rel="self" type="application/rss+xml"/><language>en</language><lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+{% assign public_collection_articles = site.insights | where: "published", true | sort: "date" | reverse %}
+{% assign public_legacy_articles = site.pages | where: "published", true | where_exp: "article", "article.path contains 'pages/articles/'" | sort: "path" %}
+{% for article in public_collection_articles limit: 30 %}
+<item><title>{{ article.title | xml_escape }}</title><description>{{ article.description | xml_escape }}</description><link>{{ article.url | absolute_url | xml_escape }}</link><guid isPermaLink="true">{{ article.url | absolute_url | xml_escape }}</guid>{% if article.date %}<pubDate>{{ article.date | date_to_rfc822 }}</pubDate>{% endif %}{% if article.category %}<category>{{ article.category | xml_escape }}</category>{% endif %}</item>
+{% endfor %}
+{% assign legacy_limit = 30 | minus: public_collection_articles.size %}
+{% if legacy_limit > 0 %}
+{% for article in public_legacy_articles limit: legacy_limit %}
+<item><title>{{ article.title | xml_escape }}</title><description>{{ article.description | xml_escape }}</description><link>{{ article.url | absolute_url | xml_escape }}</link><guid isPermaLink="true">{{ article.url | absolute_url | xml_escape }}</guid>{% if article.date %}<pubDate>{{ article.date | date_to_rfc822 }}</pubDate>{% endif %}{% if article.category %}<category>{{ article.category | xml_escape }}</category>{% endif %}</item>
+{% endfor %}
+{% endif %}
+</channel></rss>

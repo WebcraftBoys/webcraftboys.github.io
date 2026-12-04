@@ -1,0 +1,18 @@
+/* Homepage navigation and Insights integration */
+.homepage-insights { background: #f7f8fa; }
+.homepage-insights .insights-grid { margin-top: 34px; }
+.homepage-insights .insight-card { min-width: 0; }
+.homepage-insights .insight-card-link { height: 100%; }
+.homepage-insights .insight-card-image { aspect-ratio: 16 / 10; }
+.homepage-insights .insight-card-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.homepage-insights .insight-card-body { padding: 22px; }
+.homepage-insights .insight-card-body h3 { margin: 12px 0 9px; }
+.homepage-insights .insight-card-body p { line-height: 1.7; }
+.homepage-insights-action { display: flex; justify-content: center; margin-top: 32px; }
+.homepage-insights-empty { grid-column: 1 / -1; padding: 28px; border: 1px solid #e2e5e8; border-radius: 16px; background: #fff; }
+.homepage-insights-empty h3 { margin: 0 0 8px; }
+.homepage-insights-empty p { margin: 0; color: #626b75; }
+@media (max-width: 760px) {
+  .homepage-insights .insights-grid { grid-template-columns: 1fr; }
+  .homepage-insights .insight-card-body { padding: 18px; }
+}

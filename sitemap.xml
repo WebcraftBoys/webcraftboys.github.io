@@ -1,0 +1,30 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign public_pages = site.pages | sort: "url" %}
+{% for item in public_pages %}
+  {% assign first_segment = item.url | split: "/" | slice: 1 | first %}
+  {% assign source_extension = item.path | split: "." | last | downcase %}
+  {% unless item.url contains "404.html" or item.url contains "sitemap.xml" or item.url contains "feed.xml" or item.url contains "robots.txt" or item.url contains "/apps-script/SETUP/" or first_segment == "admin" or item.url contains "/dashboard/" or item.sitemap == false %}
+    {% if source_extension == "md" or source_extension == "markdown" or source_extension == "html" or source_extension == "htm" %}
+  <url>
+    <loc>{{ item.url | absolute_url | xml_escape }}</loc>
+    {% if item.last_modified_at %}
+    <lastmod>{{ item.last_modified_at | date_to_xmlschema }}</lastmod>
+    {% elsif item.date %}
+    <lastmod>{{ item.date | date_to_xmlschema }}</lastmod>
+    {% endif %}
+  </url>
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+{% assign public_articles = site.insights | where: "published", true | sort: "date" | reverse %}
+{% for item in public_articles %}
+  <url>
+    <loc>{{ item.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>
+  </url>
+{% endfor %}
+</urlset>
