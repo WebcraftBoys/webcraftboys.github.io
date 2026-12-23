@@ -14,11 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     link.hidden = false;
     const url = String(links[key] || "").trim();
     if (!url) {
-      link.classList.add("unconfigured");
-      link.setAttribute("aria-disabled", "true");
-      link.setAttribute("tabindex", "-1");
-      link.title = `Add your ${key} profile URL in js/social-links.js`;
-      link.addEventListener("click", event => event.preventDefault());
+      link.style.display = "none";
       return;
     }
     link.href = url;

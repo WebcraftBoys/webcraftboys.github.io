@@ -27,4 +27,14 @@ layout: null
     <lastmod>{{ item.last_modified_at | default: item.date | date_to_xmlschema }}</lastmod>
   </url>
 {% endfor %}
+{% for file in site.static_files %}
+  {% if file.extname == ".html" %}
+    {% assign folder = file.path | split: "/" | slice: 1 | first %}
+    {% unless folder == "admin" or folder == "apps-script" or file.path contains "/dashboard/" or file.path contains "/process/" or file.path == "/404.html" %}
+  <url>
+    <loc>{{ file.path | replace: "index.html", "" | absolute_url | xml_escape }}</loc>
+  </url>
+    {% endunless %}
+  {% endif %}
+{% endfor %}
 </urlset>
