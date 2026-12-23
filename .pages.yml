@@ -110,6 +110,21 @@ content:
         type: rich-text
         required: true
 
+  - name: updates
+    label: Updates and offers
+    type: collection
+    path: _updates
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      primary: title
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: image, label: Image, type: image, options: { media: insight_images } }
+      - { name: published, label: Show on website, type: boolean, default: false }
+      - { name: body, label: "What do you want to say?", type: rich-text, required: true }
+
 settings:
   content:
     merge: true

@@ -1,0 +1,53 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W0EY0KVNQ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W0EY0KVNQ7');
+</script>
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Updates &amp; Offers | WebcraftBoys</title>
+<meta name="description" content="Latest offers, new website work and announcements from WebcraftBoys.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://webcraftboys.github.io/updates/">
+<meta property="og:type" content="website"><meta property="og:title" content="Updates &amp; Offers | WebcraftBoys"><meta property="og:description" content="Latest offers, new website work and announcements from WebcraftBoys."><meta property="og:url" content="https://webcraftboys.github.io/updates/"><meta property="og:site_name" content="WebcraftBoys">
+<link rel="icon" href="/assets/logo/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css"><link rel="stylesheet" href="/css/tools.css">
+
+<link rel="stylesheet" href="/css/refresh.css">
+
+<link rel="stylesheet" href="/css/visual-overhaul.css">
+</head>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><nav class="nav container" aria-label="Main navigation">
+<a class="brand" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" width="35" height="35" alt=""><span>Web<span>craft</span></span></a>
+<div class="nav-links" id="navLinks"><a href="/">Home</a><a href="/pages/services/services.html">Services</a><a href="/pages/work/work.html">Work</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/insights/">Insights</a><a href="/updates/">Updates</a><a href="/pages/about/about.html">About</a><a href="/pages/contact/contact.html">Contact</a><a class="nav-cta" href="/pages/contact/contact.html">Start a project <b>↗</b></a></div>
+<button class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+</nav></div></header>
+<main id="main-content" class="tool-page container">
+<header class="tool-heading"><h1>Updates &amp; offers</h1><p>New work, current offers and announcements.</p></header>
+{% assign posts = site.updates | where: "published", true | sort: "date" | reverse %}
+{% for post in posts %}
+<article class="tool-panel" id="{{ post.title | slugify }}">
+<p class="tool-help">{{ post.date | date: "%-d %B %Y" }}</p>
+<h2>{{ post.title | escape }}</h2>
+{% if post.image %}<img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}" style="max-width:100%;height:auto" loading="lazy">{% endif %}
+{{ post.content }}
+<p><a class="tool-button" href="/pages/contact/contact.html">Ask us about this</a></p>
+</article>
+{% else %}
+<section class="tool-panel"><p>No updates yet. <a href="/pages/contact/contact.html">Tell us about your project</a>.</p></section>
+{% endfor %}
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© <span id="year"></span> WebcraftBoys</span><span>Useful things for the web.</span></div></div></footer>
+<script src="/js/main.js"></script><script src="/js/tools.js"></script></body></html>

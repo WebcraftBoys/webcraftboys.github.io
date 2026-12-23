@@ -4,6 +4,8 @@ baseurl: ''
 markdown: kramdown
 permalink: pretty
 collections:
+  updates:
+    output: false
   insights:
     output: true
     permalink: /insights/:name/
@@ -23,3 +25,6 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
+
+optional_front_matter:
+  enabled: false

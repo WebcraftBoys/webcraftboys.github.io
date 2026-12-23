@@ -2,6 +2,16 @@
 layout: null
 ---
 <!doctype html><html lang="en"><head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-W0EY0KVNQ7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-W0EY0KVNQ7');
+</script>
+
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.meta_title | default: page.title | escape }} | WebcraftBoys</title><meta name="description" content="{{ page.description | escape }}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:type" content="website"><meta property="og:title" content="{{ page.title | escape }} | WebcraftBoys"><meta property="og:description" content="{{ page.description | escape }}"><meta property="og:url" content="{{ page.url | absolute_url }}"><meta property="og:site_name" content="WebcraftBoys">
@@ -11,7 +21,7 @@ layout: null
 
 <link rel="stylesheet" href="/css/visual-overhaul.css">
 </head><body class="insights-home"><a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header"><div class="nav-wrap"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" width="35" height="35" alt=""><span>Web<span>craft</span></span></a><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="/pages/services/services.html">Services</a><a href="/pages/work/work.html">Work</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/insights/">Insights</a><a href="/pages/about/about.html">About</a><a href="/pages/contact/contact.html">Contact</a><a class="nav-cta" href="/pages/contact/contact.html">Start a project <b>↗</b></a></div><button class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button></nav></div></header>
+<header class="site-header"><div class="nav-wrap"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="/" aria-label="WebcraftBoys home"><img src="/assets/logo/logo.webp" width="35" height="35" alt=""><span>Web<span>craft</span></span></a><div class="nav-links" id="navLinks"><a href="/">Home</a><a href="/pages/services/services.html">Services</a><a href="/pages/work/work.html">Work</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/insights/">Insights</a><a href="/updates/">Updates</a><a href="/pages/about/about.html">About</a><a href="/pages/contact/contact.html">Contact</a><a class="nav-cta" href="/pages/contact/contact.html">Start a project <b>↗</b></a></div><button class="menu-toggle" type="button" aria-controls="navLinks" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button></nav></div></header>
 <main id="main-content" class="container"><section class="insights-hero"><div class="insights-hero-copy"><span class="insights-eyebrow"><span></span> WEBCRAFTBOYS INSIGHTS</span><h1>{{ page.heading | default: page.title | escape }}</h1><p>{{ page.description | escape }}</p><div class="insights-hero-links"><a class="insights-primary-link" href="/insights/">All insights <span>↗</span></a></div></div></section>
 <section class="insights-archive" aria-labelledby="categoryArticlesHeading"><div class="archive-heading"><div><span class="section-kicker">TOPIC COLLECTION</span><h2 id="categoryArticlesHeading">Latest {{ page.short_name | default: page.title | escape }} articles</h2></div></div><div class="insights-grid">
 {% assign category_articles = site.insights | where: "published", true | where: "category", page.category_name | sort: "date" | reverse %}
